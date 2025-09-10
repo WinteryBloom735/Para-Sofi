@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para mi Bebe</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to right, #ffe6f0, #fff0f5);
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .carta {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 600px;
+      box-shadow: 0 10px 30px rgba(217, 79, 79, 0.2);
+      animation: aparecer 1s ease-out;
+      position: relative;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .carta h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.5em;
+      color: #d94f4f;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .carta h1::before {
+      content: "❤️";
+      font-size: 1em;
+    }
+
+    .carta p {
+      font-size: 1.2em;
+      line-height: 1.6;
+      color: #5a2a2a;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="carta">
+    <h1>Para mi Bebe</h1>
+    <p>
+Mi bebe:
+
+Hoy quiero recordarte lo mucho que significas para mí.
+Sin vos yo no seria jamas la persona que soy, me hiciste ver al mundo de una manera
+mas hermosa, gracias a vos descubri lo que es el amor de verdad, y lo mucho que una persona
+puede llegar a mejorar para bien la vida de otra, perdon por no ser perfecto, pero creeme
+que por vos daria TODO. Te amo mi bebe chiquita.
+
+Gracias por ser vos.
+
+Con cariño,
+Gonza
+    </p>
+  </div>
+</body>
+</html>

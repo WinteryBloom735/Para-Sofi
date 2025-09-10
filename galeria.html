@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Álbum de Recuerdos</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to right, #fff0f0, #ffe6e6);
+      font-family: 'Montserrat', sans-serif;
+      color: #6b1e1e;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+    }
+
+    h2 {
+      position: absolute;
+      top: 40px;
+      left: 60px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2em;
+      color: #b30000;
+      margin: 0;
+      z-index: 2;
+    }
+
+    .album {
+      position: relative;
+      width: 750px;
+      height: 500px;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 0 30px rgba(217, 79, 79, 0.2);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .pagina {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      padding: 80px 30px 40px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .pagina.visible {
+      display: flex;
+      opacity: 1;
+    }
+
+    .fotos {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .fotos img {
+      width: 280px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+    }
+
+    .fotos img:hover {
+      transform: scale(1.04);
+    }
+
+    .flechas {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: calc(750px + 120px);
+      display: flex;
+      justify-content: space-between;
+      z-index: 3;
+    }
+
+    .flechas button {
+      background-color: #d94f4f;
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 50%;
+      font-size: 1.5em;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+      transition: background 0.3s ease;
+    }
+
+    .flechas button:hover {
+      background-color: #b30000;
+    }
+  </style>
+</head>
+<body>
+  <h2 id="titulo">Página 1</h2>
+
+  <div class="album">
+    <!-- 5 páginas con 2 fotos cada una -->
+    <div class="pagina visible">
+      <div class="fotos">
+        <img src="C:\Users\gonza\Desktop\paras\foto 1.jpg" alt="Foto 1">
+        <img src="C:\Users\gonza\Desktop\paras\foto 2.jpg" alt="Foto 2">
+      </div>
+    </div>
+    <div class="pagina">
+      <div class="fotos">
+        <img src="C:\Users\gonza\Desktop\paras\foto 3.jpg" alt="Foto 3">
+        <img src="C:\Users\gonza\Desktop\paras\foto 4.jpg" alt="Foto 4">
+      </div>
+    </div>
+    <div class="pagina">
+      <div class="fotos">
+        <img src="C:\Users\gonza\Desktop\paras\foto 5.jpg" alt="Foto 5">
+        <img src="C:\Users\gonza\Desktop\paras\foto 6.jpg" alt="Foto 6">
+      </div>
+    </div>
+    <div class="pagina">
+      <div class="fotos">
+        <img src="C:\Users\gonza\Desktop\paras\foto 7.jpg" alt="Foto 7">
+        <img src="C:\Users\gonza\Desktop\paras\foto 8.jpg" alt="Foto 8">
+      </div>
+    </div>
+    <div class="pagina">
+      <div class="fotos">
+        <img src="C:\Users\gonza\Desktop\paras\foto 9.jpg" alt="Foto 9">
+        <img src="C:\Users\gonza\Desktop\paras\foto 10.jpg" alt="Foto 10">
+      </div>
+    </div>
+  </div>
+
+  <div class="flechas">
+    <button onclick="cambiarPagina(-1)">❮</button>
+    <button onclick="cambiarPagina(1)">❯</button>
+  </div>
+
+  <script>
+    const paginas = document.querySelectorAll('.pagina');
+    const titulo = document.getElementById('titulo');
+    const titulos = [
+      'Pagina 1',
+      'Página 2',
+      'Página 3',
+      'Página 4',
+      'Página 5'
+    ];
+    let paginaActual = 0;
+
+    function cambiarPagina(direccion) {
+      paginas[paginaActual].classList.remove('visible');
+      paginaActual = (paginaActual + direccion + paginas.length) % paginas.length;
+      paginas[paginaActual].classList.add('visible');
+      titulo.textContent = titulos[paginaActual];
+    }
+  </script>
+</body>
+</html>
